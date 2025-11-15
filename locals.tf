@@ -7,7 +7,7 @@ locals {
   
   ami_id = data.aws_ami.joindevops.id 
   sg_id = data.aws_ssm_parameter.sg_id.value
-  private_ids = split(",", data.aws_ssm_parameter.private_subnets_ids.value)[0]
+  private_subnets_id = split(",", data.aws_ssm_parameter.private_subnets_ids.value)[0]
   private_subnets_ids = split(",", data.aws_ssm_parameter.private_subnets_ids.value)
   vpc_id = data.aws_ssm_parameter.vpc_id.value
   backend_alb_listener_arn =data.aws_ssm_parameter.backend_alb_listener_arn.value

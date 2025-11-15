@@ -2,7 +2,7 @@ resource "aws_instance" "main" {
   ami           = local.ami_id
   instance_type = "t3.micro"
   vpc_security_group_ids = [local.sg_id]
-  subnet_id = local.private_ids
+  subnet_id = local.private_subnets_id
 
   tags = merge(
     local.common_tags,
@@ -207,7 +207,7 @@ resource "terraform_data" "main_local" {
   triggers_replace = [
     aws_instance.main.id
   ]
-  depends_on = [ aws_autoscaling_policy.main ]
+  depends_on = [aws_autoscaling_policy.main]
   provisioner "local-exec" {
     command = "aws ec2 terminate-instances --instance-ids ${aws_instance.main.id}"
   }
